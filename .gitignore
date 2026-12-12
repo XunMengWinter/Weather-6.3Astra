@@ -1,0 +1,30 @@
+# npm / Vite
+node_modules/
+dist/
+.vite/
+.vite-temp/
+*.log
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+*.key
+*.p12
+*.pfx
+
+# Browser checks
+.playwright-cli/
+output/playwright/
+playwright-report/
+test-results/
+coverage/
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
