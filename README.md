@@ -2,13 +2,15 @@
 
 云境是一款在浏览器里运行的中文天气演示应用。拖动时间滑块，看山间的日光变成晚霞，再看星空映入湖面。你也可以切换到雷雨或暴雪，打开环境音，听风声和雨声随天气变化。
 
+**在线体验**：[yunjing-weather.aicoding101.app](https://yunjing-weather.aicoding101.app/)
+
 ![云境日落场景，橙色晚霞照亮雪山与湖面，下方显示大理市的逐小时模拟预报](docs/sunset.jpg)
 
 **所有气象数据均为模拟数据。** 四座城市共用一片虚构的山湖景观，日月轨迹仅用于视觉演示。应用在本地生成场景和声音，无需天气 API、密钥、外部图片或音频文件。
 
 ## 快速开始
 
-准备 Node.js 22.12+ 和 npm，建议使用支持 WebGL 2 且开启硬件加速的浏览器。在项目根目录运行以下命令。
+准备 Node.js 22.18+ 和 npm，建议使用支持 WebGL 2 且开启硬件加速的浏览器。在项目根目录运行以下命令。
 
 ```sh
 npm ci
@@ -31,9 +33,10 @@ npm run dev -- --host 127.0.0.1 --port 5186
 ```sh
 npm run build
 npm run preview
+npm run deploy
 ```
 
-按终端提示打开预览地址。将 `dist/` 的内容部署到静态站点根目录即可。如果站点位于子路径，例如 `/weather/`，使用 `npm run build -- --base=/weather/` 重新构建。
+按终端提示打开预览地址。项目通过 `@cloudflare/vite-plugin` 和 [cloudflare.config.ts](cloudflare.config.ts) 构建并部署到 Cloudflare Workers，静态构建产物输出到 `.cloudflare/output/v1/workers/default/assets/`。执行 `npm run deploy` 前请先通过 `cf auth login` 登录 Cloudflare 账号。
 
 ## 场景如何生成
 
